@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Halaman riwayat antrean. Dipakai oleh dashboard pasien dan dashboard admin
+     (controller diset dari Java sesuai dashboard yang membukanya). -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      spacing="18" styleClass="konten">
+
+    <VBox spacing="4">
+        <Label fx:id="labelJudulRiwayat" text="Riwayat Antrean" styleClass="judul-halaman"/>
+        <Label text="Daftar antrean yang pernah tercatat, diurutkan dari yang terbaru." styleClass="subjudul"/>
+    </VBox>
+
+    <TableView fx:id="tabelRiwayat" VBox.vgrow="ALWAYS">
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+        <placeholder>
+            <Label text="Belum ada riwayat antrean." styleClass="subjudul"/>
+        </placeholder>
+        <columns>
+            <TableColumn text="Tanggal">
+                <cellValueFactory><PropertyValueFactory property="tanggalTampilan"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Nomor">
+                <cellValueFactory><PropertyValueFactory property="kodeAntrean"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="kolomNamaRiwayat" text="Nama Pasien">
+                <cellValueFactory><PropertyValueFactory property="namaPasien"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Jam Daftar">
+                <cellValueFactory><PropertyValueFactory property="jamDaftar"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Status">
+                <cellValueFactory><PropertyValueFactory property="statusTampilan"/></cellValueFactory>
+            </TableColumn>
+        </columns>
+    </TableView>
+</VBox>

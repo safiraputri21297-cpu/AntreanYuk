@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.DashboardAdminController"
+            styleClass="halaman-dashboard" stylesheets="@../css/style.css">
+
+    <!-- Sidebar -->
+    <left>
+        <VBox styleClass="sidebar" spacing="8">
+            <Label text="AntreYuk" styleClass="sidebar-brand"/>
+            <Label text="Panel Petugas Klinik" styleClass="sidebar-sub"/>
+            <Label fx:id="labelProfil" styleClass="kartu-profil" wrapText="true" maxWidth="Infinity"/>
+            <Label text="MENU" styleClass="sidebar-judul-menu"/>
+            <Button fx:id="menuBeranda" text="Dashboard" onAction="#handleMenuBeranda"
+                    styleClass="menu-sidebar" maxWidth="Infinity"/>
+            <Button fx:id="menuDataAntrean" text="Data Antrean" onAction="#handleMenuDataAntrean"
+                    styleClass="menu-sidebar" maxWidth="Infinity"/>
+            <Button fx:id="menuRiwayat" text="Riwayat Pelayanan" onAction="#handleMenuRiwayat"
+                    styleClass="menu-sidebar" maxWidth="Infinity"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Keluar" onAction="#handleLogout" styleClass="tombol-keluar" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <!-- Area konten: dashboard / data antrean / riwayat bergantian ditampilkan di sini -->
+    <center>
+        <StackPane fx:id="areaKonten">
+            <VBox fx:id="halamanBeranda" spacing="22" styleClass="konten">
+                <VBox spacing="4">
+                    <Label text="Dashboard Poli Umum" styleClass="judul-halaman"/>
+                    <Label fx:id="labelTanggal" styleClass="subjudul"/>
+                </VBox>
+
+                <!-- Kartu statistik antrean hari ini -->
+                <HBox spacing="16">
+                    <VBox styleClass="kartu" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Label text="TOTAL HARI INI" styleClass="kartu-judul"/>
+                        <Label fx:id="labelTotal" text="0" styleClass="angka-stat"/>
+                    </VBox>
+                    <VBox styleClass="kartu" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Label text="MENUNGGU" styleClass="kartu-judul"/>
+                        <Label fx:id="labelMenunggu" text="0" styleClass="angka-stat, warna-kuning"/>
+                    </VBox>
+                    <VBox styleClass="kartu" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Label text="SEDANG DIPROSES" styleClass="kartu-judul"/>
+                        <Label fx:id="labelDiproses" text="0" styleClass="angka-stat, warna-biru"/>
+                    </VBox>
+                    <VBox styleClass="kartu" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Label text="SELESAI" styleClass="kartu-judul"/>
+                        <Label fx:id="labelSelesai" text="0" styleClass="angka-stat, warna-hijau"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Antrean yang sedang dipanggil -->
+                <HBox styleClass="kartu-sorot" spacing="20" alignment="CENTER_LEFT">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="SEDANG DIPANGGIL" styleClass="kartu-judul"/>
+                        <Label fx:id="labelNomorDipanggil" text="-" styleClass="angka-besar"/>
+                        <Label fx:id="labelNamaDipanggil" styleClass="kartu-keterangan"/>
+                    </VBox>
+                    <VBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="Panggil Berikutnya" onAction="#handlePanggilBerikutnya"
+                                styleClass="tombol-putih" maxWidth="Infinity"/>
+                        <Button fx:id="tombolLanjutkanStatus" text="Mulai Layani" onAction="#handleLanjutkanStatus"
+                                styleClass="tombol-transparan" maxWidth="Infinity"/>
+                    </VBox>
+                </HBox>
+
+                <VBox styleClass="kartu" spacing="8">
+                    <Label text="Alur Pelayanan" styleClass="kartu-subjudul"/>
+                    <Label text="1. Konfirmasi kehadiran pasien   →   2. Panggil   →   3. Mulai layani   →   4. Selesai"
+                           wrapText="true" styleClass="teks-info"/>
+                    <Label text="Konfirmasi kehadiran dan pengelolaan status per pasien dilakukan di menu Data Antrean."
+                           wrapText="true" styleClass="teks-kecil"/>
+                </VBox>
+
+                <Label fx:id="labelTerakhirDiperbarui" styleClass="teks-kecil"/>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

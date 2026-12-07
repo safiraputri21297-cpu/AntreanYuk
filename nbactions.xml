@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+    <!-- Tombol Run (F6) menjalankan aplikasi PASIEN -->
+    <action>
+        <actionName>run</actionName>
+        <packagings>
+            <packaging>jar</packaging>
+        </packagings>
+        <goals>
+            <goal>compile</goal>
+            <goal>javafx:run@pasien</goal>
+        </goals>
+    </action>
+    <!-- Klik kanan AdminMain.java atau PasienMain.java -> Run File (Shift+F6) -->
+    <action>
+        <actionName>run.single.main</actionName>
+        <packagings>
+            <packaging>jar</packaging>
+        </packagings>
+        <goals>
+            <goal>compile</goal>
+            <goal>javafx:run</goal>
+        </goals>
+        <properties>
+            <javafx.mainClass>${packageClassName}</javafx.mainClass>
+        </properties>
+    </action>
+    <!-- Klik kanan project > Run Maven > Run Admin -->
+    <action>
+        <actionName>CUSTOM-run-admin</actionName>
+        <displayName>Run Admin</displayName>
+        <goals>
+            <goal>compile</goal>
+            <goal>javafx:run@admin</goal>
+        </goals>
+    </action>
+    <!-- Klik kanan project > Run Maven > Run Pasien -->
+    <action>
+        <actionName>CUSTOM-run-pasien</actionName>
+        <displayName>Run Pasien</displayName>
+        <goals>
+            <goal>compile</goal>
+            <goal>javafx:run@pasien</goal>
+        </goals>
+    </action>
+</actions>

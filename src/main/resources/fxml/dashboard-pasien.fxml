@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.DashboardPasienController"
+            styleClass="halaman-dashboard" stylesheets="@../css/style.css">
+
+    <!-- Sidebar -->
+    <left>
+        <VBox styleClass="sidebar" spacing="8">
+            <Label text="AntreYuk" styleClass="sidebar-brand"/>
+            <Label text="Klinik Sehat Bersama" styleClass="sidebar-sub"/>
+            <Label fx:id="labelProfil" styleClass="kartu-profil" wrapText="true" maxWidth="Infinity"/>
+            <Label text="MENU" styleClass="sidebar-judul-menu"/>
+            <Button fx:id="menuBeranda" text="Antrean Saya" onAction="#handleMenuBeranda"
+                    styleClass="menu-sidebar" maxWidth="Infinity"/>
+            <Button fx:id="menuRiwayat" text="Riwayat Antrean" onAction="#handleMenuRiwayat"
+                    styleClass="menu-sidebar" maxWidth="Infinity"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Keluar" onAction="#handleLogout" styleClass="tombol-keluar" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <!-- Area konten: halaman beranda / riwayat bergantian ditampilkan di sini -->
+    <center>
+        <StackPane fx:id="areaKonten">
+            <VBox fx:id="halamanBeranda" spacing="22" styleClass="konten">
+                <VBox spacing="4">
+                    <Label fx:id="labelSapaan" styleClass="judul-halaman"/>
+                    <Label text="Pantau antrean Poli Umum Anda secara langsung." styleClass="subjudul"/>
+                </VBox>
+
+                <HBox spacing="18">
+                    <VBox styleClass="kartu-sorot" spacing="6" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Label text="NOMOR SEDANG DIPANGGIL" styleClass="kartu-judul"/>
+                        <Label fx:id="labelNomorDipanggil" text="-" styleClass="angka-besar"/>
+                        <Label text="Poli Umum" styleClass="kartu-keterangan"/>
+                    </VBox>
+                    <VBox styleClass="kartu" spacing="6" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Label text="NOMOR ANTREAN ANDA" styleClass="kartu-judul"/>
+                        <Label fx:id="labelNomorSaya" text="-" styleClass="angka-besar"/>
+                        <Label fx:id="labelStatusSaya" styleClass="badge-status"/>
+                    </VBox>
+                    <VBox styleClass="kartu" spacing="6" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Label text="ANTREAN SEBELUM ANDA" styleClass="kartu-judul"/>
+                        <Label fx:id="labelSisaAntrean" text="-" styleClass="angka-besar"/>
+                        <Label text="pasien masih menunggu" styleClass="kartu-keterangan"/>
+                    </VBox>
+                </HBox>
+
+                <VBox styleClass="kartu" spacing="14">
+                    <Label text="Informasi Antrean" styleClass="kartu-subjudul"/>
+                    <Label fx:id="labelInfo" wrapText="true" styleClass="teks-info"/>
+                    <Button fx:id="tombolAmbilAntrean" text="Ambil Nomor Antrean"
+                            onAction="#handleAmbilAntrean" styleClass="tombol-utama"/>
+                </VBox>
+
+                <VBox styleClass="kartu" spacing="8">
+                    <Label text="Alur Pelayanan" styleClass="kartu-subjudul"/>
+                    <Label text="1. Ambil nomor antrean   →   2. Datang dan konfirmasi kehadiran ke petugas   →   3. Tunggu dipanggil   →   4. Dilayani   →   5. Selesai"
+                           wrapText="true" styleClass="teks-info"/>
+                </VBox>
+
+                <Label fx:id="labelTerakhirDiperbarui" styleClass="teks-kecil"/>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

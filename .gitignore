@@ -1,0 +1,15 @@
+# Maven build output
+target/
+
+# NetBeans
+nbproject/private/
+build/
+dist/
+nbbuild/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

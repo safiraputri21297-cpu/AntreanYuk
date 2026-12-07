@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Halaman data antrean hari ini (admin). Controller: DashboardAdminController (diset dari Java). -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      spacing="18" styleClass="konten">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Data Antrean Hari Ini" styleClass="judul-halaman"/>
+            <Label text="Pilih antrean pada tabel, lalu gunakan tombol aksi untuk memperbarui status."
+                   styleClass="subjudul"/>
+        </VBox>
+        <Button text="Panggil Berikutnya" onAction="#handlePanggilBerikutnya" styleClass="tombol-utama"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="bar-aksi">
+        <Button text="Konfirmasi Hadir" onAction="#handleKonfirmasiHadir" styleClass="tombol-sekunder"/>
+        <Button text="Panggil" onAction="#handlePanggil" styleClass="tombol-sekunder"/>
+        <Button text="Mulai Layani" onAction="#handleMulaiLayani" styleClass="tombol-sekunder"/>
+        <Button text="Selesai" onAction="#handleSelesai" styleClass="tombol-sekunder"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="labelPesanAksi" styleClass="pesan-sukses"/>
+    </HBox>
+
+    <TableView fx:id="tabelAntrean" VBox.vgrow="ALWAYS">
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+        <placeholder>
+            <Label text="Belum ada antrean hari ini." styleClass="subjudul"/>
+        </placeholder>
+        <columns>
+            <TableColumn text="Nomor">
+                <cellValueFactory><PropertyValueFactory property="kodeAntrean"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Nama Pasien">
+                <cellValueFactory><PropertyValueFactory property="namaPasien"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Jam Daftar">
+                <cellValueFactory><PropertyValueFactory property="jamDaftar"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Kehadiran">
+                <cellValueFactory><PropertyValueFactory property="keteranganHadir"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Status">
+                <cellValueFactory><PropertyValueFactory property="statusTampilan"/></cellValueFactory>
+            </TableColumn>
+        </columns>
+    </TableView>
+</VBox>

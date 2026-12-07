@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.RegisterController"
+           styleClass="halaman-register" stylesheets="@../css/style.css">
+
+    <VBox styleClass="kartu-form" spacing="10" maxWidth="460" maxHeight="-Infinity">
+        <Label text="AntreYuk" styleClass="brand-kecil"/>
+        <Label text="Buat Akun Pasien" styleClass="judul-form"/>
+        <Label text="Daftar untuk mengambil nomor antrean Poli Umum." styleClass="subjudul"/>
+
+        <Label text="Nama Lengkap" styleClass="label-field">
+            <VBox.margin><Insets top="8"/></VBox.margin>
+        </Label>
+        <TextField fx:id="fieldNama" promptText="Contoh: Budi Santoso"/>
+
+        <HBox spacing="12">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Username" styleClass="label-field"/>
+                <TextField fx:id="fieldUsername" promptText="Minimal 4 karakter"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="No. Telepon" styleClass="label-field"/>
+                <TextField fx:id="fieldNoTelepon" promptText="08xxxxxxxxxx"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="12">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Password" styleClass="label-field"/>
+                <PasswordField fx:id="fieldPassword" promptText="Minimal 6 karakter"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Konfirmasi Password" styleClass="label-field"/>
+                <PasswordField fx:id="fieldKonfirmasi" promptText="Ulangi password" onAction="#handleDaftar"/>
+            </VBox>
+        </HBox>
+
+        <Label fx:id="labelPesan" styleClass="pesan-error" wrapText="true" maxWidth="Infinity"
+               visible="false" managed="false"/>
+
+        <Button text="Daftar" onAction="#handleDaftar" styleClass="tombol-utama" maxWidth="Infinity">
+            <VBox.margin><Insets top="8"/></VBox.margin>
+        </Button>
+
+        <HBox alignment="CENTER" spacing="2">
+            <Label text="Sudah punya akun?" styleClass="subjudul"/>
+            <Hyperlink text="Masuk di sini" onAction="#handleKeLogin"/>
+        </HBox>
+    </VBox>
+</StackPane>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.LoginController"
+      styleClass="halaman-auth" stylesheets="@../css/style.css">
+
+    <!-- Panel kiri: identitas aplikasi -->
+    <VBox styleClass="panel-brand" alignment="CENTER_LEFT" spacing="18" prefWidth="500">
+        <padding><Insets top="60" right="56" bottom="60" left="56"/></padding>
+        <Label text="AntreYuk" styleClass="brand-besar"/>
+        <Label text="Antre di klinik jadi lebih mudah dan nyaman." wrapText="true" styleClass="brand-tagline"/>
+        <VBox spacing="10" styleClass="brand-poin">
+            <Label text="✓   Ambil nomor antrean Poli Umum secara online"/>
+            <Label text="✓   Pantau nomor yang sedang dipanggil"/>
+            <Label text="✓   Lihat status pelayanan secara berkala"/>
+        </VBox>
+        <Label text="Klinik Sehat Bersama  •  Poli Umum" styleClass="brand-footer"/>
+    </VBox>
+
+    <!-- Panel kanan: form login -->
+    <StackPane HBox.hgrow="ALWAYS" styleClass="panel-form">
+        <VBox styleClass="kartu-form" spacing="12" maxWidth="400" maxHeight="-Infinity">
+            <Label fx:id="labelJudulRole" styleClass="judul-form"/>
+            <Label text="Silakan masuk menggunakan akun Anda." styleClass="subjudul"/>
+
+            <Label text="Username" styleClass="label-field">
+                <VBox.margin><Insets top="10"/></VBox.margin>
+            </Label>
+            <TextField fx:id="fieldUsername" promptText="Masukkan username"/>
+
+            <Label text="Password" styleClass="label-field"/>
+            <PasswordField fx:id="fieldPassword" promptText="Masukkan password" onAction="#handleLogin"/>
+
+            <Label fx:id="labelPesan" styleClass="pesan-error" wrapText="true" maxWidth="Infinity"
+                   visible="false" managed="false"/>
+
+            <Button text="Masuk" onAction="#handleLogin" styleClass="tombol-utama" maxWidth="Infinity">
+                <VBox.margin><Insets top="8"/></VBox.margin>
+            </Button>
+
+            <HBox fx:id="boxRegister" alignment="CENTER" spacing="2">
+                <Label text="Belum punya akun?" styleClass="subjudul"/>
+                <Hyperlink text="Daftar sekarang" onAction="#handleKeRegister"/>
+            </HBox>
+        </VBox>
+    </StackPane>
+</HBox>
